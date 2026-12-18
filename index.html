@@ -63,13 +63,15 @@
   ],
   "description": "สร้าง QR Code และดาวน์โหลดไฟล์ได้ในเบราว์เซอร์"
 }</script>
+<script src="seasonal.js"></script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="seasonal.css">
 <script src="qrcode.js" defer></script><script src="jszip.js" defer></script><script src="language.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
 <header><div class="brand"><svg width="33" height="33" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="shine" x2=".2" y2="1"><stop stop-color="#19c995"/><stop offset=".5" stop-color="#009968"/><stop offset="1" stop-color="#006044"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#shine)"/><g stroke="white" stroke-width="2.2" stroke-linejoin="round"><rect x="7" y="7" width="6.5" height="6.5" rx="1.4"/><rect x="18.5" y="7" width="6.5" height="6.5" rx="1.4"/><rect x="7" y="18.5" width="6.5" height="6.5" rx="1.4"/><path d="M18.5 19h2v2h4.5M19 24v1h2m4-1v2"/></g></svg><span>Gen QR <b>TH</b></span></div>
 <nav><button id="lang" aria-label="Switch to English">EN</button><button id="historyBtn" aria-label="ประวัติ" title="ประวัติ"><i data-i="clock"></i><span>ประวัติ</span></button><button id="theme" title="สลับธีม" aria-label="สลับธีม"><i data-i="moon"></i></button></nav></header>
-<main><section id="primary"><h1>สร้าง <span>QR Code</span></h1><p id="hint">วางลิงก์หรือพิมพ์ข้อความ แล้วดาวน์โหลดได้ทันที</p><div id="entry"><i data-i="link"></i><textarea id="payload" rows="1" wrap="off" aria-label="ลิงก์หรือข้อความ" placeholder="วางลิงก์หรือพิมพ์ข้อความ" autocomplete="off" spellcheck="false"></textarea><button id="paste">วาง</button><button id="clear" aria-label="ล้างข้อความ" hidden><i data-i="x"></i></button></div>
+<main><section id="primary"><p id="new-year-note" hidden><span class="season-star" aria-hidden="true">✦</span><span lang="th">สวัสดีปีใหม่ 2570</span><span lang="en">Happy New Year 2027</span></p><h1>สร้าง <span>QR Code</span></h1><p id="hint">วางลิงก์หรือพิมพ์ข้อความ แล้วดาวน์โหลดได้ทันที</p><div id="entry"><i data-i="link"></i><textarea id="payload" rows="1" wrap="off" aria-label="ลิงก์หรือข้อความ" placeholder="วางลิงก์หรือพิมพ์ข้อความ" autocomplete="off" spellcheck="false"></textarea><button id="paste">วาง</button><button id="clear" aria-label="ล้างข้อความ" hidden><i data-i="x"></i></button></div>
 <div id="preview"><div id="glass"><div id="tile"><canvas id="qr" width="1024" height="1024" aria-label="ตัวอย่าง QR Code"></canvas>
 <div id="blank"><i data-i="qr"></i><span id="emptyText">ตัวอย่าง QR Code</span></div></div>
 <div class="caption"><span id="spec"></span><button id="zoom" aria-label="ขยาย QR Code" title="ขยาย QR Code"><i data-i="expand"></i></button></div></div></div><div id="warning" role="status" hidden></div><div class="actions"><button id="save" class="green" disabled><i data-i="download"></i>ดาวน์โหลด <span id="ext">PNG</span></button><button id="copy" class="surface" disabled aria-label="คัดลอกรูป QR" title="คัดลอกรูป QR"><i data-i="copy"></i>คัดลอก</button></div>
