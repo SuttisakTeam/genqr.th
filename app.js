@@ -79,7 +79,7 @@ async function raster(s,size){
 const png=c=>new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('png')),'image/png'));
 const value=()=>$('payload').value.trim();
 async function render(){
- const id=++serial;sync();svg='';
+ const id=++serial;sync();svg='';if(typeof resetValidation==='function')resetValidation();
  const text=value(),c=$('qr');c.width=1;
  $('zoom').disabled=$('save').disabled=$('copy').disabled=true;
  $('blank').hidden=!!text;$('emptyText').textContent=tr('ตัวอย่าง QR Code');
@@ -96,7 +96,7 @@ async function render(){
   if(contrast<3||state.logo){
    $('warning').hidden=false;$('warning').textContent=contrast<3?tr('แนะนำให้ใช้สี QR เข้มกว่าพื้นหลังเพื่อให้สแกนง่ายขึ้น'):tr('ลองสแกนเพื่อตรวจสอบก่อนนำไปพิมพ์');
   }
-  $('zoom').disabled=$('save').disabled=$('copy').disabled=false;
+  $('zoom').disabled=$('save').disabled=$('copy').disabled=false;if(typeof paintFeaturePreview==='function')paintFeaturePreview();
  }catch{
   if(id!==serial)return;
   $('blank').hidden=false;$('emptyText').textContent=tr('สร้าง QR ไม่สำเร็จ');
@@ -108,9 +108,9 @@ function download(blob,name){let a=document.createElement('a');a.href=URL.create
 $('save').onclick=async()=>{
  if(!svg)return;
  const id=serial;
- try{const b=state.format==='SVG'?svgBlob(svg):await png($('qr'));if(id!==serial)return;download(b,filename()+'.'+state.format.toLowerCase());remember()}catch{toast(tr('ดาวน์โหลดไม่สำเร็จ โปรดลองอีกครั้ง'))}
+ try{if(state.format==='SVG'&&typeof activeTemplate!=='undefined'&&activeTemplate!=='none'){toast(tr('เทมเพลตป้ายใช้ไฟล์ PNG'));return}const b=state.format==='SVG'?svgBlob(svg):await png(typeof outputCanvas==='function'?outputCanvas():$('qr'));if(id!==serial)return;download(b,filename()+'.'+state.format.toLowerCase());remember()}catch{toast(tr('ดาวน์โหลดไม่สำเร็จ โปรดลองอีกครั้ง'))}
 };
-$('copy').onclick=async()=>{if(!svg)return;try{await navigator.clipboard.write([new ClipboardItem({'image/png':png($('qr'))})]);toast(tr('คัดลอกรูป QR แล้ว'))}catch{toast(tr('คัดลอกไม่ได้ กรุณาดาวน์โหลดรูปแทน'))}};
+$('copy').onclick=async()=>{if(!svg)return;try{await navigator.clipboard.write([new ClipboardItem({'image/png':png(typeof outputCanvas==='function'?outputCanvas():$('qr'))})]);toast(tr('คัดลอกรูป QR แล้ว'))}catch{toast(tr('คัดลอกไม่ได้ กรุณาดาวน์โหลดรูปแทน'))}};
 const fallbackURL='https://www.google.com';
 let isDefault=true;
 const field=$('payload');
@@ -172,7 +172,7 @@ $('file').onchange=async()=>{
  }catch{toast(tr('เลือกรูป PNG, JPG, SVG หรือ WebP ขนาดไม่เกิน 10 MB'))}
 };
 $('remove').onclick=()=>{upload++;state.logo='';render()};
-$('reset').onclick=()=>{upload++;state={...defaults};$('filename').value='';render();toast(tr('คืนค่าเริ่มต้นแล้ว'))};
+$('reset').onclick=()=>{upload++;state={...defaults};if(typeof setTemplate==='function')setTemplate('none');$('filename').value='';render();toast(tr('คืนค่าเริ่มต้นแล้ว'))};
 $('zip').onclick=async()=>{
  const lines=$('bulk').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean),status=$('batchmsg');
  if(!lines.length||lines.length>200){status.textContent=tr('กรอก 1 ถึง 200 รายการ');return}
@@ -215,7 +215,7 @@ function list(){
   const row=document.createElement('div'),btn=document.createElement('button'),del=document.createElement('button');
   row.className='line';btn.textContent=item.payload;del.innerHTML=icon('x');del.setAttribute('aria-label',tr('ลบรายการ'));
   btn.onclick=()=>{
-   isDefault=false;field.value=item.payload;upload++;
+   isDefault=false;if(typeof selectType==='function')selectType('link',false);field.value=item.payload;upload++;
    const hex=v=>/^#[a-f0-9]{6}$/i.test(v);
    state={...state,logo:'',ink:hex(item.fgColor)?item.fgColor:defaults.ink,paper:hex(item.bgColor)?item.bgColor:defaults.paper,
     shapes:options.shapes[['square','rounded','dots'].indexOf(item.shape)]||defaults.shapes,
@@ -236,7 +236,7 @@ $('closeGuide').onclick=()=>$('guide').close();
 $('share').hidden=!navigator.share;
 $('share').onclick=async()=>{
  try{
-  const file=new File([await png($('qr'))],filename()+'.png',{type:'image/png'});
+  const file=new File([await png(typeof outputCanvas==='function'?outputCanvas():$('qr'))],filename()+'.png',{type:'image/png'});
   if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file]});
   else await navigator.share({text:value()});
  }catch(e){if(e.name!=='AbortError')$('enlarged').close()}
@@ -245,7 +245,7 @@ startWithClipboard();
 
 $('zoom').onclick=()=>{
  if(!svg)return;
- $('bigQR').src=$('qr').toDataURL();
+ $('bigQR').src=(typeof outputCanvas==='function'?outputCanvas():$('qr')).toDataURL();
  $('enlarged').showModal();
 };
 $('closeZoom').onclick=()=>$('enlarged').close();
@@ -258,6 +258,7 @@ $('lang').onclick=()=>{
  url.searchParams.set('lang',language);
  history.replaceState(null,'',url);
  updateLanguage();
+ if(typeof translateFeatureFields==='function')translateFeatureFields();
  [...$('shapes').children].forEach((b,i)=>b.textContent=tr(options.shapes[i]));
  $('batchmsg').textContent='';
  render();
