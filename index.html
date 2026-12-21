@@ -67,7 +67,11 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="features.css"><link rel="stylesheet" href="seasonal.css">
 <script src="qrcode.js" defer></script><script src="jszip.js" defer></script><script src="language.js" defer></script><script src="jsqr.js" defer></script><script src="app.js" defer></script><script src="features.js" defer></script>
-</head>
+<link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/app-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Gen QR TH">
+  </head>
 <body>
 <header><a class="brand" id="home-link" href="./" aria-label="กลับหน้าหลัก"><svg width="33" height="33" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="shine" x2=".2" y2="1"><stop stop-color="#19c995"/><stop offset=".5" stop-color="#009968"/><stop offset="1" stop-color="#006044"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#shine)"/><g stroke="white" stroke-width="2.2" stroke-linejoin="round"><rect x="7" y="7" width="6.5" height="6.5" rx="1.4"/><rect x="18.5" y="7" width="6.5" height="6.5" rx="1.4"/><rect x="7" y="18.5" width="6.5" height="6.5" rx="1.4"/><path d="M18.5 19h2v2h4.5M19 24v1h2m4-1v2"/></g></svg><span>Gen QR <b>TH</b></span></a>
 <nav><button id="lang" aria-label="Switch to English">EN</button><button id="historyBtn" aria-label="ประวัติ" title="ประวัติ"><i data-i="clock"></i><span>ประวัติ</span></button><button id="theme" title="สลับธีม" aria-label="สลับธีม"><i data-i="moon"></i></button></nav></header>
@@ -101,6 +105,7 @@
   <div class="line"><h2>วิธีใช้ Gen QR TH</h2><button id="closeGuide" aria-label="ปิด"><i data-i="x"></i></button></div>
   <section lang="th">
    <p><a href="guide/" hreflang="th">คู่มือและบทความ</a></p>
+   <p>เปิดใช้งานแบบแอป: บน iPhone ให้เปิดใน Safari แล้วกดแชร์ → เพิ่มไปยังหน้าจอโฮม; บน Android หรือคอมพิวเตอร์ ให้เลือกติดตั้งแอปจากเมนูเบราว์เซอร์หากรองรับ</p>
    <p>เมื่อเปิดหน้าเว็บ หากเคยอนุญาตให้อ่านคลิปบอร์ด เว็บจะแสดงข้อความล่าสุดเป็น QR ทันที ระวังข้อมูลส่วนตัวเมื่อแชร์หน้าจอ หากอ่านไม่ได้จะเริ่มที่ Google</p>
    <p>วางลิงก์หรือใส่ข้อความ แล้วลองสแกนเพื่อตรวจสอบปลายทางก่อนแชร์หรือพิมพ์ QR เก็บข้อมูลโดยตรง ลิงก์ปลายทางต้องยังเปิดใช้งานได้</p>
    <p>เลือกตัวเลือกขั้นสูงเพื่อปรับสี ใส่โลโก้ หรือเปลี่ยนจาก PNG เป็น SVG สำหรับงานพิมพ์ หากต้องการสร้างหลายรายการ ให้วางข้อความบรรทัดละรายการแล้วดาวน์โหลด ZIP</p>
@@ -108,6 +113,7 @@
   </section>
   <section lang="en">
    <p><a href="guide/" hreflang="th">Guides and articles (Thai)</a></p>
+   <p>Use as an app: on iPhone, open in Safari and choose Share → Add to Home Screen. On Android or desktop, choose Install app from your browser menu when available.</p>
    <p>If you have already granted clipboard access, the page turns your latest text into a QR code when it opens. Be mindful of private content when sharing your screen. Google is the fallback.</p>
    <p>Paste a link or text. Test the code before printing or sharing. Links are encoded directly and the destination must remain available.</p>
    <p>Use advanced options to edit colors, add a logo, choose SVG for print or create a ZIP from a list with one entry per line.</p>
