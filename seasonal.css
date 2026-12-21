@@ -14,18 +14,18 @@
   --shine:linear-gradient(105deg,#eef6ff,#a5d3ff 65%,#68a8ed);
   --green:#87b9ff; --cta:#dcEDff; --ctaText:#102746;
 }
-.new-year body:before {
+.new-year body:not(.help-page,.menu-guide):before {
   background-image:url(new-year.webp);
   background-size:cover;background-position:center;
   filter:none;
 }
-.new-year body:after {
+.new-year body:not(.help-page,.menu-guide):after {
   background:linear-gradient(90deg,#f5f9ffe9 0%,#f5f9ff80 42%,#e0efff08 75%);
 }
-.new-year.dark body:before {
+.new-year.dark body:not(.help-page,.menu-guide):before {
   filter:brightness(.48) saturate(1.14);
 }
-.new-year.dark body:after {
+.new-year.dark body:not(.help-page,.menu-guide):after {
   background:linear-gradient(100deg,#081322f5 0%,#0a1b31d9 38%,#0a1c343d 100%);
 }
 .new-year .brand svg { filter:hue-rotate(75deg) saturate(.72) drop-shadow(0 3px 5px #33587b30); }
@@ -47,11 +47,13 @@
 .new-year #new-year-note .season-star {font-size:1.25rem;line-height:1}
 html[lang=th] #new-year-note [lang=en],html[lang=en] #new-year-note [lang=th] {display:none}
 @media(max-width:860px){
-  .new-year body:before {background-position:70% center}
-  .new-year body:after {background:linear-gradient(#f7faffed 0%,#f5f9ffe2 28%,#edf5ff48 61%,#edf5ffdb 100%)}
-  .new-year.dark body:after {background:linear-gradient(#071424fa 0%,#0b1a2be8 26%,#0a1c3255 64%,#081525df 100%)}
+  .new-year body:not(.help-page,.menu-guide):before {background-position:70% center}
+  .new-year body:not(.help-page,.menu-guide):after {background:linear-gradient(#f7faffed 0%,#f5f9ffe2 28%,#edf5ff48 61%,#edf5ffdb 100%)}
+  .new-year.dark body:not(.help-page,.menu-guide):after {background:linear-gradient(#071424fa 0%,#0b1a2be8 26%,#0a1c3255 64%,#081525df 100%)}
   .new-year #new-year-note {margin:0 auto 7px}
 }
 @media(max-height:710px) and (max-width:860px) {
   .new-year #new-year-note {font-size:.8rem;margin-bottom:4px}
 }
+
+@media print{.new-year body{background:white!important}.new-year body:before,.new-year body:after,#new-year-note,[data-new-year-note]{display:none!important}}
