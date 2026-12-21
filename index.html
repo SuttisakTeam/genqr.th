@@ -54,28 +54,29 @@
     "priceCurrency": "THB"
   },
   "featureList": [
-    "Minimal Matrix QR Code Optimization (Level L)",
+    "QR code generation, validation and reading",
     "Direct URL Encoding without Link Shorteners",
     "Custom Colors and Center Logo Upload",
     "Batch QR Code Generation to .ZIP",
     "100% Client-Side Local Processing",
-    "System-Aware Dark Mode"
+    "System-Aware Dark Mode", "Wi-Fi and Contact QR Codes", "QR Sign Templates", "Favorite Styles"
   ],
   "description": "สร้าง QR Code และดาวน์โหลดไฟล์ได้ในเบราว์เซอร์"
 }</script>
-<script src="seasonal.js"></script>
+<script src="seasonal.js" defer></script>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="seasonal.css">
-<script src="qrcode.js" defer></script><script src="jszip.js" defer></script><script src="language.js" defer></script><script src="app.js" defer></script>
+<link rel="stylesheet" href="features.css"><link rel="stylesheet" href="seasonal.css">
+<script src="qrcode.js" defer></script><script src="jszip.js" defer></script><script src="language.js" defer></script><script src="jsqr.js" defer></script><script src="app.js" defer></script><script src="features.js" defer></script>
 </head>
 <body>
-<header><div class="brand"><svg width="33" height="33" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="shine" x2=".2" y2="1"><stop stop-color="#19c995"/><stop offset=".5" stop-color="#009968"/><stop offset="1" stop-color="#006044"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#shine)"/><g stroke="white" stroke-width="2.2" stroke-linejoin="round"><rect x="7" y="7" width="6.5" height="6.5" rx="1.4"/><rect x="18.5" y="7" width="6.5" height="6.5" rx="1.4"/><rect x="7" y="18.5" width="6.5" height="6.5" rx="1.4"/><path d="M18.5 19h2v2h4.5M19 24v1h2m4-1v2"/></g></svg><span>Gen QR <b>TH</b></span></div>
+<header><a class="brand" id="home-link" href="./" aria-label="กลับหน้าหลัก"><svg width="33" height="33" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="shine" x2=".2" y2="1"><stop stop-color="#19c995"/><stop offset=".5" stop-color="#009968"/><stop offset="1" stop-color="#006044"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#shine)"/><g stroke="white" stroke-width="2.2" stroke-linejoin="round"><rect x="7" y="7" width="6.5" height="6.5" rx="1.4"/><rect x="18.5" y="7" width="6.5" height="6.5" rx="1.4"/><rect x="7" y="18.5" width="6.5" height="6.5" rx="1.4"/><path d="M18.5 19h2v2h4.5M19 24v1h2m4-1v2"/></g></svg><span>Gen QR <b>TH</b></span></a>
 <nav><button id="lang" aria-label="Switch to English">EN</button><button id="historyBtn" aria-label="ประวัติ" title="ประวัติ"><i data-i="clock"></i><span>ประวัติ</span></button><button id="theme" title="สลับธีม" aria-label="สลับธีม"><i data-i="moon"></i></button></nav></header>
-<main><section id="primary"><p id="new-year-note" hidden><span class="season-star" aria-hidden="true">✦</span><span lang="th">สวัสดีปีใหม่ 2570</span><span lang="en">Happy New Year 2027</span></p><h1>สร้าง <span>QR Code</span></h1><p id="hint">วางลิงก์หรือพิมพ์ข้อความ แล้วดาวน์โหลดได้ทันที</p><div id="entry"><i data-i="link"></i><textarea id="payload" rows="1" wrap="off" aria-label="ลิงก์หรือข้อความ" placeholder="วางลิงก์หรือพิมพ์ข้อความ" autocomplete="off" spellcheck="false"></textarea><button id="paste">วาง</button><button id="clear" aria-label="ล้างข้อความ" hidden><i data-i="x"></i></button></div>
-<div id="preview"><div id="glass"><div id="tile"><canvas id="qr" width="1024" height="1024" aria-label="ตัวอย่าง QR Code"></canvas>
-<div id="blank"><i data-i="qr"></i><span id="emptyText">ตัวอย่าง QR Code</span></div></div>
-<div class="caption"><span id="spec"></span><button id="zoom" aria-label="ขยาย QR Code" title="ขยาย QR Code"><i data-i="expand"></i></button></div></div></div><div id="warning" role="status" hidden></div><div class="actions"><button id="save" class="green" disabled><i data-i="download"></i>ดาวน์โหลด <span id="ext">PNG</span></button><button id="copy" class="surface" disabled aria-label="คัดลอกรูป QR" title="คัดลอกรูป QR"><i data-i="copy"></i>คัดลอก</button></div>
+<main><section id="primary"><div class="mode-switch" role="tablist" aria-label="โหมดใช้งาน"><button id="create-tab" role="tab" aria-selected="true">สร้าง QR</button><button id="read-tab" role="tab" aria-selected="false">อ่าน QR</button></div><p id="new-year-note" hidden><span class="season-star" aria-hidden="true">✦</span><span lang="th">สวัสดีปีใหม่ 2570</span><span lang="en">Happy New Year 2027</span></p><div id="create-content"><h1>สร้าง <span>QR Code</span></h1><p id="hint">วางลิงก์หรือพิมพ์ข้อความ แล้วดาวน์โหลดได้ทันที</p><div class="type-select"><label for="qr-type">ประเภท QR Code</label><select id="qr-type"><option value="link">ลิงก์เว็บไซต์ / ข้อความ</option><option value="wifi">Wi-Fi</option><option value="contact">นามบัตร</option><option value="phone">เบอร์โทรศัพท์</option><option value="email">อีเมล</option><option value="maps">ตำแหน่งร้านค้า</option><option value="text">ข้อความ</option></select></div><div id="typed-fields" hidden></div><div id="entry"><i data-i="link"></i><textarea id="payload" rows="1" wrap="off" aria-label="ลิงก์หรือข้อความ" placeholder="วางลิงก์หรือพิมพ์ข้อความ" autocomplete="off" spellcheck="false"></textarea><button id="paste">วาง</button><button id="clear" aria-label="ล้างข้อความ" hidden><i data-i="x"></i></button></div>
+<div id="preview"><div id="glass"><div id="sign-preview" data-template="none"><div id="sign-title" hidden></div><div id="tile"><canvas id="qr" width="1024" height="1024" aria-label="ตัวอย่าง QR Code"></canvas>
+<div id="blank"><i data-i="qr"></i><span id="emptyText">ตัวอย่าง QR Code</span></div></div><div id="sign-caption" hidden></div></div>
+<div class="caption"><span id="spec"></span><button id="zoom" aria-label="ขยาย QR Code" title="ขยาย QR Code"><i data-i="expand"></i></button></div></div></div><div id="warning" role="status" hidden></div><div id="validation-result" role="status" hidden></div><button class="link" id="validate" disabled>ตรวจสอบ QR</button><div class="actions"><button id="save" class="green" disabled><i data-i="download"></i>ดาวน์โหลด <span id="ext">PNG</span></button><button id="copy" class="surface" disabled aria-label="คัดลอกรูป QR" title="คัดลอกรูป QR"><i data-i="copy"></i>คัดลอก</button></div>
 <button id="more" aria-expanded="false" aria-controls="advanced"><i data-i="sliders"></i>ตัวเลือกขั้นสูง<i data-i="chev"></i></button>
+</div><div id="reader-panel" hidden><h1>อ่าน <span>QR Code</span></h1><p class="reader-intro">ถอดรหัสจากรูปภาพบนอุปกรณ์ของคุณ</p><div id="scan-drop"><p>ลากรูป QR Code มาวางที่นี่</p><small>PNG, JPG, WebP</small><button id="choose-scan" class="green">เลือกรูปภาพ</button><input id="scan-file" type="file" accept="image/*" hidden></div><button id="sample-scan" class="link">ลองอ่าน QR ที่สร้างไว้</button><div id="reader-result" role="status"></div></div>
 </section>
 <section id="advanced" hidden>
 <div class="line"><h2>ตัวเลือกขั้นสูง</h2><button class="link" id="reset">คืนค่าเริ่มต้น</button></div>
@@ -93,26 +94,26 @@
 <div class="line"><label for="filename">ชื่อไฟล์</label><input id="filename" placeholder="genqr" maxlength="64"></div></details>
 <details name="settings"><summary><i data-i="qr"></i>ระดับการกู้คืนข้อมูล<i data-i="chev"></i></summary><div id="levels" class="segments" aria-label="ระดับการแก้ไขข้อผิดพลาด"></div><small id="leveldesc"></small></details>
 <details name="settings"><summary><i data-i="layers"></i>สร้างหลายรายการ<i data-i="chev"></i></summary><textarea id="bulk" rows="4" placeholder="หนึ่งลิงก์ต่อบรรทัด สูงสุด 200 รายการ" aria-label="รายการลิงก์หรือข้อความ"></textarea><button id="zip" class="green">ดาวน์โหลด ZIP</button><small id="batchmsg" role="status"></small></details>
-<button id="done" class="link">เสร็จสิ้น</button>
+<details name="settings"><summary><i data-i="layers"></i>เทมเพลตป้าย QR<i data-i="chev"></i></summary><div class="segments" id="templates"><button data-template="none" aria-pressed="true">QR เดี่ยว</button><button data-template="menu" aria-pressed="false">เมนูร้าน</button><button data-template="wifi" aria-pressed="false">ป้าย Wi-Fi</button><button data-template="contact" aria-pressed="false">ป้ายติดต่อ</button></div><div id="sign-name-row" class="line" hidden><label for="sign-name">ข้อความบนป้าย</label><input id="sign-name" value="MALI CAFÉ"></div></details><details name="settings"><summary><i data-i="file"></i>งานพิมพ์<i data-i="chev"></i></summary><div class="line"><label for="print-size">ขนาดพิมพ์ (มม.)</label><input id="print-size" type="number" min="20" max="180" value="60"></div><button id="print-qr" class="green">พิมพ์ / บันทึก PDF</button></details><details name="settings"><summary><i data-i="brush"></i>สไตล์โปรด<i data-i="chev"></i></summary><button id="save-style" class="link">บันทึกสไตล์นี้</button><button id="load-style" class="link">ใช้สไตล์ที่บันทึก</button></details><button id="done" class="link">เสร็จสิ้น</button>
 </section></main>
-<dialog id="enlarged" aria-label="QR Code"><button id="closeZoom" aria-label="ปิด"><i data-i="x"></i></button><img id="bigQR" alt="QR Code"><button id="share" hidden>แชร์ QR</button></dialog><footer><i data-i="lock"></i> ประมวลผลบนอุปกรณ์ของคุณ <button id="help">วิธีใช้</button></footer>
+<dialog id="enlarged" aria-label="QR Code"><button id="closeZoom" aria-label="ปิด"><i data-i="x"></i></button><img id="bigQR" alt="QR Code"><button id="share" hidden>แชร์ QR</button></dialog><footer><i data-i="lock"></i> ประมวลผลบนอุปกรณ์ของคุณ <button id="help">วิธีใช้</button><a href="guide/" class="link">คู่มือและบทความ</a></footer>
 <dialog id="guide">
   <div class="line"><h2>วิธีใช้ Gen QR TH</h2><button id="closeGuide" aria-label="ปิด"><i data-i="x"></i></button></div>
   <section lang="th">
-   <p><a href="guide/qr-code-logo-menu/" target="_blank" rel="noopener" hreflang="th">คู่มือทำ QR ใส่โลโก้สำหรับป้ายร้านและเมนู</a></p>
+   <p><a href="guide/" hreflang="th">คู่มือและบทความ</a></p>
    <p>เมื่อเปิดหน้าเว็บ หากเคยอนุญาตให้อ่านคลิปบอร์ด เว็บจะแสดงข้อความล่าสุดเป็น QR ทันที ระวังข้อมูลส่วนตัวเมื่อแชร์หน้าจอ หากอ่านไม่ได้จะเริ่มที่ Google</p>
    <p>วางลิงก์หรือใส่ข้อความ แล้วลองสแกนเพื่อตรวจสอบปลายทางก่อนแชร์หรือพิมพ์ QR เก็บข้อมูลโดยตรง ลิงก์ปลายทางต้องยังเปิดใช้งานได้</p>
    <p>เลือกตัวเลือกขั้นสูงเพื่อปรับสี ใส่โลโก้ หรือเปลี่ยนจาก PNG เป็น SVG สำหรับงานพิมพ์ หากต้องการสร้างหลายรายการ ให้วางข้อความบรรทัดละรายการแล้วดาวน์โหลด ZIP</p>
    <p>กดขยาย QR เพื่อแชร์บนอุปกรณ์ที่รองรับ หรือกดประวัติเพื่อบันทึกและเรียกใช้รายการในเบราว์เซอร์นี้</p>
   </section>
   <section lang="en">
-   <p><a href="guide/qr-code-logo-menu/" target="_blank" rel="noopener" hreflang="th">Menu QR codes with a logo (Thai guide)</a></p>
+   <p><a href="guide/" hreflang="th">Guides and articles (Thai)</a></p>
    <p>If you have already granted clipboard access, the page turns your latest text into a QR code when it opens. Be mindful of private content when sharing your screen. Google is the fallback.</p>
    <p>Paste a link or text. Test the code before printing or sharing. Links are encoded directly and the destination must remain available.</p>
    <p>Use advanced options to edit colors, add a logo, choose SVG for print or create a ZIP from a list with one entry per line.</p>
    <p>Expand the QR code to share on supported devices. Open History to save or reuse items on this browser.</p>
   </section>
-  <div class="line"><a href="https://tmn.app.link/v8tUbBfxn7b" target="_blank" rel="noopener noreferrer">TrueMoney</a><a href="https://www.lazada.co.th/?t=p-iHeHvwX" target="_blank" rel="noopener noreferrer sponsored">Lazada</a></div>
+  <div class="line"><a href="https://tmn.app.link/v8tUbBfxn7b" rel="noopener noreferrer">TrueMoney</a><a href="https://www.lazada.co.th/?t=p-iHeHvwX" rel="noopener noreferrer sponsored">Lazada</a></div>
 </dialog>
 <dialog id="hist"><div class="line"><h2>ประวัติ QR</h2><button id="closeHist" aria-label="ปิด"><i data-i="x"></i></button></div>
 <label class="line">จำลิงก์และข้อความในเครื่องนี้<input type="checkbox" id="keep"></label><button id="record" class="link">บันทึก QR นี้</button><div id="items"></div><div class="line"><button class="link" id="backup">ส่งออก JSON</button><button class="link" id="clearHist">ล้างประวัติ</button></div></dialog>
