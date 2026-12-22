@@ -30,7 +30,7 @@ system.addEventListener?.('change',e=>{if(!oldTheme&&read('dark',null)===null)th
 $('theme').onclick=()=>{let b=!document.documentElement.classList.contains('dark');theme(b);write('dark',b)};
 let timer;
 function toast(s){$('msg').textContent=s;$('msg').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('msg').hidden=true,2700)}
-const defaults={shapes:'เหลี่ยม',format:'PNG',sizes:1024,levels:'L',ink:'#102b24',paper:'#ffffff',scale:15,logo:''};
+const defaults={shapes:'เหลี่ยม',format:'PNG',sizes:1024,levels:'L',ink:'#000000',paper:'#ffffff',scale:15,logo:''};
 let state={...defaults},svg='',serial=0;
 const options={shapes:['เหลี่ยม','มุมมน','วงกลม'],format:['PNG','SVG'],sizes:[512,1024,2048,4096],levels:['L','M','Q','H']};
 for(const [key,values] of Object.entries(options)){
